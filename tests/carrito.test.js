@@ -21,4 +21,40 @@ describe('Carrito de compras', () => {
         cantidad: 2
         });
     });
+
+
+    it('CP-02: debe agregar dos productos diferentes', () => {
+        const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: 2
+    });
+
+    carrito.agregarProducto({
+        id: 2,
+        nombre: 'Mouse',
+        precio: 15,
+        cantidad: 1
+    });
+
+    expect(carrito.productos).toHaveLength(2);
+    expect(carrito.productos[1].nombre).toBe('Mouse');
+    });
+
+    it('CP-19: debe rechazar productos con cantidad igual a cero', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+        carrito.agregarProducto({
+            id: 3,
+            nombre: 'Monitor',
+            precio: 150,
+            cantidad: 0
+        });
+    }).toThrow('La cantidad debe ser un número positivo');
+});
+
 });
