@@ -226,4 +226,19 @@ it('CP-21: debe rechazar precios que no sean numéricos', () => {
     }).toThrow('El precio debe ser un número no negativo');
 });
 
+it('CP-03: debe aceptar un producto con cantidad mínima de 1', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 3,
+        nombre: 'Memoria USB',
+        precio: 10,
+        cantidad: 1
+    });
+
+    expect(carrito.productos).toHaveLength(1);
+    expect(carrito.productos[0].cantidad).toBe(1);
+    expect(carrito.calcularSubtotal()).toBe(10);
+});
+
 });
