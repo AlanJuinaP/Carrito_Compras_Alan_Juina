@@ -19,6 +19,20 @@ export class Carrito {
 
     this.productos.push(producto);
 }
+
+actualizarCantidad(id, nuevaCantidad) {
+    if (typeof nuevaCantidad !== 'number' || nuevaCantidad <= 0) {
+        throw new Error('La cantidad debe ser un número positivo');
+    }
+
+    const producto = this.productos.find(producto => producto.id === id);
+
+    if (!producto) {
+        throw new Error('El producto no existe en el carrito');
+    }
+
+    producto.cantidad = nuevaCantidad;
+}
     
     calcularSubtotal() {
         return this.productos.reduce((total, producto) => {
