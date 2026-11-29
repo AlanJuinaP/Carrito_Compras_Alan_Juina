@@ -288,5 +288,16 @@ it('CP-20: debe rechazar productos con cantidad negativa', () => {
     }).toThrow('La cantidad debe ser un número positivo');
 });
 
+it('CP-22: debe rechazar productos sin identificador', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+        carrito.agregarProducto({
+            nombre: 'Teclado',
+            precio: 25,
+            cantidad: 1
+        });
+    }).toThrow('El identificador del producto es obligatorio');
+});
 
 });
