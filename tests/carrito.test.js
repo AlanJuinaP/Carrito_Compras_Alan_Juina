@@ -275,5 +275,18 @@ it('CP-07: debe calcular cero cuando el producto tiene precio cero', () => {
     expect(carrito.calcularTotal()).toBe(0);
 });
 
+it('CP-20: debe rechazar productos con cantidad negativa', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+        carrito.agregarProducto({
+            id: 4,
+            nombre: 'Audífonos',
+            precio: 30,
+            cantidad: -2
+        });
+    }).toThrow('La cantidad debe ser un número positivo');
+});
+
 
 });
