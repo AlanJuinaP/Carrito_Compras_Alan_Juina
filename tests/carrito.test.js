@@ -261,4 +261,19 @@ it('CP-06: debe calcular el total de varios productos', () => {
     expect(carrito.calcularTotal()).toBe(65);
 });
 
+it('CP-07: debe calcular cero cuando el producto tiene precio cero', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 3,
+        nombre: 'Producto gratuito',
+        precio: 0,
+        cantidad: 2
+    });
+
+    expect(carrito.calcularSubtotal()).toBe(0);
+    expect(carrito.calcularTotal()).toBe(0);
+});
+
+
 });
