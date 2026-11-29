@@ -149,4 +149,12 @@ it('CP-12: debe rechazar descuentos superiores al 100%', () => {
     }).toThrow('El descuento debe estar entre 0 y 100');
 });
 
+it('CP-13: debe rechazar descuentos negativos', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+        carrito.calcularTotal(-10);
+    }).toThrow('El descuento debe estar entre 0 y 100');
+});
+
 });
