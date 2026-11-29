@@ -300,4 +300,19 @@ it('CP-22: debe rechazar productos sin identificador', () => {
     }).toThrow('El identificador del producto es obligatorio');
 });
 
+it('CP-23: debe rechazar cantidades inválidas al actualizar un producto', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: 2
+    });
+
+    expect(() => {
+        carrito.actualizarCantidad(1, 0);
+    }).toThrow('La cantidad debe ser un número positivo');
+});
+
 });
