@@ -5,6 +5,11 @@ export class Carrito {
     }
 
     agregarProducto(producto) {
-        this.productos.push(producto);
+        if (typeof producto.cantidad !== 'number' || producto.cantidad <= 0) {
+        throw new Error('La cantidad debe ser un número positivo');
+    }
+
+    this.productos.push(producto);
+
     }
 }
