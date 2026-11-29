@@ -157,4 +157,20 @@ it('CP-13: debe rechazar descuentos negativos', () => {
     }).toThrow('El descuento debe estar entre 0 y 100');
 });
 
+it('CP-14: debe actualizar la cantidad de un producto', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: 2
+    });
+
+    carrito.actualizarCantidad(1, 5);
+
+    expect(carrito.productos[0].cantidad).toBe(5);
+    expect(carrito.calcularSubtotal()).toBe(125);
+});
+
 });
