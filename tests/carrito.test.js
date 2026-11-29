@@ -83,4 +83,17 @@ it('CP-18: debe rechazar productos con precio negativo', () => {
     }).toThrow('El precio debe ser un número no negativo');
 });
 
+it('CP-04: debe rechazar productos sin nombre', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+        carrito.agregarProducto({
+            id: 5,
+            nombre: '',
+            precio: 20,
+            cantidad: 1
+        });
+    }).toThrow('El nombre del producto es obligatorio');
+});
+
 });
