@@ -70,4 +70,17 @@ it('CP-05: debe calcular el subtotal de un producto', () => {
     expect(carrito.calcularSubtotal()).toBe(50);
 });
 
+it('CP-18: debe rechazar productos con precio negativo', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+        carrito.agregarProducto({
+            id: 4,
+            nombre: 'Audífonos',
+            precio: -10,
+            cantidad: 1
+        });
+    }).toThrow('El precio debe ser un número no negativo');
+});
+
 });
