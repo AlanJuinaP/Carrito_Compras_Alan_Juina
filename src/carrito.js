@@ -26,7 +26,14 @@ export class Carrito {
         }, 0);
     }
 
-    calcularTotal() {
-    return this.calcularSubtotal();
-}
+    calcularTotal(descuento = 0) {
+        if (typeof descuento !== 'number' || descuento < 0 || descuento > 100) {
+            throw new Error('El descuento debe estar entre 0 y 100');
+    }
+
+        const subtotal = this.calcularSubtotal();
+        const montoDescuento = subtotal * (descuento / 100);
+
+        return subtotal - montoDescuento;
+    }
 }
