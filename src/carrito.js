@@ -25,4 +25,8 @@ export class Carrito {
             return total + (producto.precio * producto.cantidad);
         }, 0);
     }
+
+    calcularTotal() {
+    return this.calcularSubtotal();
+}
 }
