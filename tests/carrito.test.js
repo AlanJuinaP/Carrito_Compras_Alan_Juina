@@ -115,4 +115,18 @@ it('CP-09: debe aplicar un descuento del 10%', () => {
     expect(carrito.calcularTotal(10)).toBe(180);
 });
 
+it('CP-10: debe mantener el total cuando el descuento es del 0%', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 100,
+        cantidad: 2
+    });
+
+    expect(carrito.calcularTotal(0)).toBe(200);
+});
+
+
 });
