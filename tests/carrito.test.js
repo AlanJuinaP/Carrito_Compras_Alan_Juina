@@ -57,4 +57,17 @@ describe('Carrito de compras', () => {
     }).toThrow('La cantidad debe ser un número positivo');
 });
 
+it('CP-05: debe calcular el subtotal de un producto', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: 2
+    });
+
+    expect(carrito.calcularSubtotal()).toBe(50);
+});
+
 });
