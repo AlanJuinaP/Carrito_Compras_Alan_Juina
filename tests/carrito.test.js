@@ -128,5 +128,17 @@ it('CP-10: debe mantener el total cuando el descuento es del 0%', () => {
     expect(carrito.calcularTotal(0)).toBe(200);
 });
 
+it('CP-11: debe calcular cero cuando el descuento es del 100%', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 2,
+        nombre: 'Monitor',
+        precio: 150,
+        cantidad: 2
+    });
+
+    expect(carrito.calcularTotal(100)).toBe(0);
+});
 
 });
