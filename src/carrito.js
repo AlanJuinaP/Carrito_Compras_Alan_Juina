@@ -4,6 +4,13 @@ function validarCantidad(cantidad) {
         throw new Error('La cantidad debe ser un número positivo');
     }
 }
+
+function validarDescuento(descuento) {
+    if (typeof descuento !== 'number' || descuento < 0 || descuento > 100) {
+        throw new Error('El descuento debe estar entre 0 y 100');
+    }
+}
+
 export class Carrito {
     constructor() {
         this.productos = [];
@@ -23,6 +30,8 @@ export class Carrito {
     }
 
     validarCantidad(producto.cantidad);
+
+    
 
     this.productos.push(producto);
 }
@@ -55,14 +64,12 @@ eliminarProducto(id) {
         }, 0);
     }
 
-    calcularTotal(descuento = 0) {
-        if (typeof descuento !== 'number' || descuento < 0 || descuento > 100) {
-            throw new Error('El descuento debe estar entre 0 y 100');
-    }
+calcularTotal(descuento = 0) {
+    validarDescuento(descuento);
 
-        const subtotal = this.calcularSubtotal();
-        const montoDescuento = subtotal * (descuento / 100);
+    const subtotal = this.calcularSubtotal();
+    const montoDescuento = subtotal * (descuento / 100);
 
-        return subtotal - montoDescuento;
+    return subtotal - montoDescuento;
     }
 }
