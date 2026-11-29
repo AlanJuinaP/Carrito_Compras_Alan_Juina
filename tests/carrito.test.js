@@ -96,4 +96,10 @@ it('CP-04: debe rechazar productos sin nombre', () => {
     }).toThrow('El nombre del producto es obligatorio');
 });
 
+it('CP-08: debe calcular el total de un carrito vacío', () => {
+    const carrito = new Carrito();
+
+    expect(carrito.calcularTotal()).toBe(0);
+});
+
 });
