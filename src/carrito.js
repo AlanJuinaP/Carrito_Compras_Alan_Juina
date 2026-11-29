@@ -11,6 +11,16 @@ function validarDescuento(descuento) {
     }
 }
 
+function buscarProducto(productos, id) {
+    const producto = productos.find(producto => producto.id === id);
+
+    if (!producto) {
+        throw new Error('El producto no existe en el carrito');
+    }
+
+    return producto;
+}
+
 export class Carrito {
     constructor() {
         this.productos = [];
@@ -39,21 +49,14 @@ export class Carrito {
 actualizarCantidad(id, nuevaCantidad) {
     validarCantidad(nuevaCantidad);
 
-    const producto = this.productos.find(producto => producto.id === id);
-
-    if (!producto) {
-        throw new Error('El producto no existe en el carrito');
-    }
+    const producto = buscarProducto(this.productos, id);
 
     producto.cantidad = nuevaCantidad;
 }
 
 eliminarProducto(id) {
-    const indice = this.productos.findIndex(producto => producto.id === id);
-
-    if (indice === -1) {
-        throw new Error('El producto no existe en el carrito');
-    }
+    const producto = buscarProducto(this.productos, id);
+    const indice = this.productos.indexOf(producto);
 
     this.productos.splice(indice, 1);
 }
