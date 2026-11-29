@@ -33,7 +33,17 @@ actualizarCantidad(id, nuevaCantidad) {
 
     producto.cantidad = nuevaCantidad;
 }
-    
+
+eliminarProducto(id) {
+    const indice = this.productos.findIndex(producto => producto.id === id);
+
+    if (indice === -1) {
+        throw new Error('El producto no existe en el carrito');
+    }
+
+    this.productos.splice(indice, 1);
+}
+
     calcularSubtotal() {
         return this.productos.reduce((total, producto) => {
             return total + (producto.precio * producto.cantidad);
