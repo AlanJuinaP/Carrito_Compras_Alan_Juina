@@ -5,6 +5,9 @@ export class Carrito {
     }
 
     agregarProducto(producto) {
+        if (typeof producto.precio !== 'number' || producto.precio < 0) {
+        throw new Error('El precio debe ser un número no negativo');
+    }
         if (typeof producto.cantidad !== 'number' || producto.cantidad <= 0) {
         throw new Error('La cantidad debe ser un número positivo');
     }
