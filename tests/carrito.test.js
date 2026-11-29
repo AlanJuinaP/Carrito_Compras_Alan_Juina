@@ -197,4 +197,12 @@ it('CP-15: debe eliminar un producto existente del carrito', () => {
     expect(carrito.calcularSubtotal()).toBe(15);
 });
 
+it('CP-16: debe rechazar la eliminación de un producto inexistente', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+        carrito.eliminarProducto(99);
+    }).toThrow('El producto no existe en el carrito');
+});
+
 });
