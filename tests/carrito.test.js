@@ -213,4 +213,17 @@ it('CP-17: debe rechazar la actualización de un producto inexistente', () => {
     }).toThrow('El producto no existe en el carrito');
 });
 
+it('CP-21: debe rechazar precios que no sean numéricos', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+        carrito.agregarProducto({
+            id: 3,
+            nombre: 'Audífonos',
+            precio: 'veinte',
+            cantidad: 1
+        });
+    }).toThrow('El precio debe ser un número no negativo');
+});
+
 });
