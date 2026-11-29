@@ -205,4 +205,12 @@ it('CP-16: debe rechazar la eliminación de un producto inexistente', () => {
     }).toThrow('El producto no existe en el carrito');
 });
 
+it('CP-17: debe rechazar la actualización de un producto inexistente', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+        carrito.actualizarCantidad(99, 5);
+    }).toThrow('El producto no existe en el carrito');
+});
+
 });
