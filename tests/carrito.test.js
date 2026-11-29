@@ -241,4 +241,24 @@ it('CP-03: debe aceptar un producto con cantidad mínima de 1', () => {
     expect(carrito.calcularSubtotal()).toBe(10);
 });
 
+it('CP-06: debe calcular el total de varios productos', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: 2
+    });
+
+    carrito.agregarProducto({
+        id: 2,
+        nombre: 'Mouse',
+        precio: 15,
+        cantidad: 1
+    });
+
+    expect(carrito.calcularTotal()).toBe(65);
+});
+
 });
