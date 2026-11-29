@@ -102,4 +102,17 @@ it('CP-08: debe calcular el total de un carrito vacío', () => {
     expect(carrito.calcularTotal()).toBe(0);
 });
 
+it('CP-09: debe aplicar un descuento del 10%', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 100,
+        cantidad: 2
+    });
+
+    expect(carrito.calcularTotal(10)).toBe(180);
+});
+
 });
