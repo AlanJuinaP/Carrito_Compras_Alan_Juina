@@ -1,4 +1,9 @@
 
+function validarCantidad(cantidad) {
+    if (typeof cantidad !== 'number' || cantidad <= 0) {
+        throw new Error('La cantidad debe ser un número positivo');
+    }
+}
 export class Carrito {
     constructor() {
         this.productos = [];
@@ -6,8 +11,9 @@ export class Carrito {
 
     agregarProducto(producto) {
     if (producto.id === undefined || producto.id === null || producto.id === '') {
-    throw new Error('El identificador del producto es obligatorio');
+        throw new Error('El identificador del producto es obligatorio');
     }
+
     if (!producto.nombre || typeof producto.nombre !== 'string' || !producto.nombre.trim()) {
         throw new Error('El nombre del producto es obligatorio');
     }
@@ -16,17 +22,13 @@ export class Carrito {
         throw new Error('El precio debe ser un número no negativo');
     }
 
-    if (typeof producto.cantidad !== 'number' || producto.cantidad <= 0) {
-        throw new Error('La cantidad debe ser un número positivo');
-    }
+    validarCantidad(producto.cantidad);
 
     this.productos.push(producto);
 }
 
 actualizarCantidad(id, nuevaCantidad) {
-    if (typeof nuevaCantidad !== 'number' || nuevaCantidad <= 0) {
-        throw new Error('La cantidad debe ser un número positivo');
-    }
+    validarCantidad(nuevaCantidad);
 
     const producto = this.productos.find(producto => producto.id === id);
 
