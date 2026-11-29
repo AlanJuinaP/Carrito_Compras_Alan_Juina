@@ -141,4 +141,12 @@ it('CP-11: debe calcular cero cuando el descuento es del 100%', () => {
     expect(carrito.calcularTotal(100)).toBe(0);
 });
 
+it('CP-12: debe rechazar descuentos superiores al 100%', () => {
+    const carrito = new Carrito();
+
+    expect(() => {
+        carrito.calcularTotal(120);
+    }).toThrow('El descuento debe estar entre 0 y 100');
+});
+
 });
