@@ -173,4 +173,28 @@ it('CP-14: debe actualizar la cantidad de un producto', () => {
     expect(carrito.calcularSubtotal()).toBe(125);
 });
 
+it('CP-15: debe eliminar un producto existente del carrito', () => {
+    const carrito = new Carrito();
+
+    carrito.agregarProducto({
+        id: 1,
+        nombre: 'Teclado',
+        precio: 25,
+        cantidad: 2
+    });
+
+    carrito.agregarProducto({
+        id: 2,
+        nombre: 'Mouse',
+        precio: 15,
+        cantidad: 1
+    });
+
+    carrito.eliminarProducto(1);
+
+    expect(carrito.productos).toHaveLength(1);
+    expect(carrito.productos[0].id).toBe(2);
+    expect(carrito.calcularSubtotal()).toBe(15);
+});
+
 });
