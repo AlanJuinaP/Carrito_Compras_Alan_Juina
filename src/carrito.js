@@ -12,4 +12,10 @@ export class Carrito {
     this.productos.push(producto);
 
     }
+    
+    calcularSubtotal() {
+        return this.productos.reduce((total, producto) => {
+            return total + (producto.precio * producto.cantidad);
+        }, 0);
+    }
 }
