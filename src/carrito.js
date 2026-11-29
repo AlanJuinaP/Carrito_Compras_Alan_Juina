@@ -5,6 +5,9 @@ export class Carrito {
     }
 
     agregarProducto(producto) {
+    if (producto.id === undefined || producto.id === null || producto.id === '') {
+    throw new Error('El identificador del producto es obligatorio');
+    }
     if (!producto.nombre || typeof producto.nombre !== 'string' || !producto.nombre.trim()) {
         throw new Error('El nombre del producto es obligatorio');
     }
